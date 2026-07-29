@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
 }
 
-define( 'HEADLESSNEXT_VERSION', '1.0.1' );
+define( 'HEADLESSNEXT_VERSION', '1.0.2' );
 
 /**
  * Theme setup: register support for core WordPress and block-editor features.
