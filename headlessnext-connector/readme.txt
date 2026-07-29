@@ -1,5 +1,5 @@
 === HeadlessNext Connector ===
-Contributors: headlessnext
+Contributors: aarudhnextgen
 Tags: headless, decoupled, webhook, revalidate, api
 Requires at least: 6.4
 Tested up to: 7.0
