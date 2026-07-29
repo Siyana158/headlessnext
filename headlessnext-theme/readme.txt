@@ -3,7 +3,7 @@ Contributors: aarudhnextgen
 Requires at least: 6.4
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Tags: blog, one-column, two-columns, right-sidebar, custom-menu, featured-images, threaded-comments, translation-ready, block-patterns, wide-blocks
@@ -55,6 +55,11 @@ Please use the theme's support forum on WordPress.org, or the project's
 public issue tracker if one is linked from the theme page.
 
 == Changelog ==
+
+= 1.0.1 =
+* Address WordPress.org Theme Check recommendations: copyright notice, distinct
+  Theme URI, custom-header/custom-background support, a block pattern, an
+  outline button block style, and the recommended core CSS classes.
 
 = 1.0.0 =
 * Initial public release.
