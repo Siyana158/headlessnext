@@ -68,10 +68,10 @@ add_action( 'plugins_loaded', 'headlessnext_connector_init' );
  */
 function headlessnext_connector_get_settings() {
 	$defaults = array(
-		'frontend_url'       => '',
-		'revalidate_path'    => '/api/revalidate',
-		'revalidate_secret'  => '',
-		'auto_revalidate'    => false,
+		'frontend_url'      => '',
+		'revalidate_path'   => '/api/revalidate',
+		'revalidate_secret' => '',
+		'auto_revalidate'   => false,
 	);
 
 	$saved = get_option( HEADLESSNEXT_CONNECTOR_OPTION, array() );

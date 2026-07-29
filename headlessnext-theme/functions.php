@@ -213,6 +213,7 @@ function headlessnext_entry_footer() {
 	$categories_list = get_the_category_list( esc_html__( ', ', 'headlessnext' ) );
 	if ( $categories_list ) {
 		printf(
+			/* translators: %1$s: a comma-separated list of category links for the current post. */
 			'<span class="cat-links">' . esc_html__( 'Posted in %1$s', 'headlessnext' ) . '</span>',
 			$categories_list // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_the_category_list() escapes its own output.
 		);
@@ -221,6 +222,7 @@ function headlessnext_entry_footer() {
 	$tags_list = get_the_tag_list( '', esc_html_x( ', ', 'list item separator', 'headlessnext' ) );
 	if ( $tags_list && ! is_wp_error( $tags_list ) ) {
 		printf(
+			/* translators: %1$s: a comma-separated list of tag links for the current post. */
 			' <span class="tags-links">' . esc_html__( 'Tagged %1$s', 'headlessnext' ) . '</span>',
 			$tags_list // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_the_tag_list() escapes its own output.
 		);

@@ -1,0 +1,25 @@
+# License signing keys.
+# The private key must NEVER be committed -- anyone who has it can mint
+# valid HeadlessNext Connector Pro license keys. The public key is meant
+# to be pasted into headlessnext-connector-pro.php as a PHP constant, so
+# it doesn't strictly need to live here as a file either, but a *.pub.pem
+# is harmless to keep locally.
+keys/*-private.pem
+keys/*.key
+
+# OS / editor cruft.
+.DS_Store
+Thumbs.db
+*.swp
+
+# Dependency directories, in case any tooling ever gets added here.
+node_modules/
+vendor/
+composer.phar
+
+# Local build artifacts (zip theme/plugin folders for manual upload testing).
+*.zip
+
+# Local environment files, if this repo ever grows any.
+.env
+.env.local

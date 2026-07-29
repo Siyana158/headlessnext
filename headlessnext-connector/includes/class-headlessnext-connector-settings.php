@@ -143,8 +143,8 @@ class HeadlessNext_Connector_Settings {
 		}
 
 		if ( isset( $input['revalidate_path'] ) ) {
-			$path = sanitize_text_field( wp_unslash( $input['revalidate_path'] ) );
-			$path = '/' . ltrim( $path, '/' );
+			$path                      = sanitize_text_field( wp_unslash( $input['revalidate_path'] ) );
+			$path                      = '/' . ltrim( $path, '/' );
 			$output['revalidate_path'] = ( '/' === $path ) ? '/api/revalidate' : $path;
 		}
 
