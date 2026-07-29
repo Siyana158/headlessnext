@@ -1,0 +1,73 @@
+=== HeadlessNext ===
+Contributors: headlessnext
+Requires at least: 6.4
+Tested up to: 6.6
+Requires PHP: 7.4
+Stable tag: 1.0.0
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Tags: blog, one-column, two-columns, right-sidebar, custom-menu, featured-images, threaded-comments, translation-ready, block-patterns, wide-blocks
+
+A clean, modern, general-purpose block-ready theme for blogs and small business sites.
+
+== Description ==
+
+HeadlessNext is a clean, minimal, general-purpose WordPress theme suitable for
+blogs, portfolios, and small business sites. It ships with a restrained
+typographic system, generous whitespace, full support for the WordPress block
+editor (title-tag, post thumbnails, wide/full alignment, editor styles,
+custom logo, and widget areas), and accessible, semantically correct markup
+throughout.
+
+HeadlessNext intentionally contains no custom post types, no settings pages,
+and no license-gated functionality — it is a theme in the traditional
+WordPress sense, and does exactly what a theme should do: control the
+presentation layer of your site. If you later want to add decoupled/headless
+front-end capabilities (for example, pointing a separate Next.js, Nuxt, or
+other JAMstack front end at this same WordPress install with on-demand
+revalidation webhooks), install the free, independent "HeadlessNext
+Connector" plugin alongside any theme — it does not require this theme, and
+this theme does not require it.
+
+== Installation ==
+
+1. In your admin panel, go to Appearance > Themes and click the Add New button.
+2. Click Upload Theme and Choose File, then select the theme's .zip file. Click Install Now.
+3. Click Activate to use your new theme right away.
+
+== Frequently Asked Questions ==
+
+= Does this theme support the block editor / full site editing? =
+
+HeadlessNext supports the classic block editor experience with wide/full
+alignment, editor styles, and a custom logo. It is a classic (PHP template
+based) theme, not a full-site-editing block theme.
+
+= Does this theme require any plugins? =
+
+No. HeadlessNext works standalone with only WordPress core. The optional,
+separate "HeadlessNext Connector" plugin adds headless/decoupled front-end
+integration but is not required and works with any theme.
+
+= Where do I report bugs? =
+
+Please use the theme's support forum on WordPress.org, or the project's
+public issue tracker if one is linked from the theme page.
+
+== Changelog ==
+
+= 1.0.0 =
+* Initial public release.
+
+== Credits ==
+
+HeadlessNext is licensed under GPLv2 or later.
+
+- Based on standard WordPress core template tags and APIs, with no
+  third-party code bundled.
+
+== Screenshot Note (for maintainers, remove before submission) ==
+
+A 1200x900 screenshot.png depicting the default front-page appearance
+must be added to this directory before submitting to the WordPress.org
+Theme Directory. This pass does not include a generated image.
