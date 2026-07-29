@@ -1,5 +1,6 @@
 /*
 Theme Name: HeadlessNext
+Theme URI: https://github.com/Siyana158/headlessnext
 Author: HeadlessNext
 Author URI: https://headlessnext.dev/
 Description: A clean, modern, general-purpose block-ready theme with minimal typography and generous whitespace. Works great as a standalone blog or business site, and pairs with the free HeadlessNext Connector plugin if you ever want to point a decoupled front end at this same WordPress install.
@@ -12,6 +13,8 @@ License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: headlessnext
 Tags: blog, e-commerce, one-column, two-columns, right-sidebar, custom-menu, featured-images, threaded-comments, translation-ready, block-patterns, wide-blocks
 
+Copyright (C) 2026 HeadlessNext
+
 This theme, like WordPress, is licensed under the GPL.
 Use it to make something cool, have fun, and share what you've learned with others.
 
@@ -19,6 +22,9 @@ HeadlessNext is distributed in the hope that it will be useful,
 but WITHOUT ANY WARRANTY; without even the implied warranty of
 MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
 GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program. If not, see https://www.gnu.org/licenses/gpl-2.0.html.
 */
 
 /* -----------------------------------------------------------------------
@@ -324,6 +330,53 @@ hr {
 .hn-archive-description {
 	color: var(--hn-color-text-muted);
 	margin-bottom: var(--hn-space-3);
+}
+
+/* -----------------------------------------------------------------------
+   4b. WordPress core content classes
+   -------------------------------------------------------------------- */
+.wp-caption {
+	max-width: 100%;
+	margin-bottom: var(--hn-space-2);
+}
+
+.wp-caption img {
+	display: block;
+	max-width: 100%;
+	height: auto;
+	border-radius: var(--hn-radius);
+}
+
+.wp-caption-text {
+	margin-top: var(--hn-space-1);
+	font-size: 0.875rem;
+	color: var(--hn-color-text-muted);
+	text-align: center;
+}
+
+.gallery-caption {
+	font-size: 0.875rem;
+	color: var(--hn-color-text-muted);
+}
+
+.sticky {
+	border-left: 3px solid var(--hn-color-accent);
+	padding-left: var(--hn-space-2);
+}
+
+.bypostauthor {
+	position: relative;
+}
+
+.wp-block-button.is-style-outline .wp-block-button__link {
+	background: transparent;
+	color: var(--hn-color-accent);
+	border: 2px solid var(--hn-color-accent);
+}
+
+.wp-block-button.is-style-outline .wp-block-button__link:hover {
+	background: var(--hn-color-accent);
+	color: #fff;
 }
 
 /* -----------------------------------------------------------------------

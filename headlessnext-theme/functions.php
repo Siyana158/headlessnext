@@ -70,6 +70,26 @@ function headlessnext_setup() {
 	add_theme_support( 'editor-styles' );
 	add_editor_style( 'style.css' );
 
+	// Optional header image, shown above the site title when set.
+	add_theme_support(
+		'custom-header',
+		array(
+			'width'       => 1600,
+			'height'      => 400,
+			'flex-height' => true,
+			'flex-width'  => true,
+			'header-text' => false,
+		)
+	);
+
+	// Custom background color or image, shown behind the whole site.
+	add_theme_support(
+		'custom-background',
+		array(
+			'default-color' => 'ffffff',
+		)
+	);
+
 	// Selective refresh for widgets in the customizer.
 	add_theme_support( 'customize-selective-refresh-widgets' );
 
@@ -262,3 +282,55 @@ function headlessnext_fallback_menu() {
 	);
 	echo '</ul>';
 }
+
+/**
+ * Register a custom block style and a starter block pattern, as a step
+ * toward block-theme-style extensibility while remaining a classic theme.
+ *
+ * @return void
+ */
+function headlessnext_register_blocks() {
+	if ( ! WP_Block_Pattern_Categories_Registry::get_instance()->is_registered( 'call-to-action' ) ) {
+		register_block_pattern_category(
+			'call-to-action',
+			array( 'label' => __( 'Call to Action', 'headlessnext' ) )
+		);
+	}
+
+	register_block_style(
+		'core/button',
+		array(
+			'name'  => 'outline',
+			'label' => __( 'Outline', 'headlessnext' ),
+		)
+	);
+
+	register_block_pattern(
+		'headlessnext/call-to-action',
+		array(
+			'title'       => __( 'Call to Action', 'headlessnext' ),
+			'description' => __( 'A centered heading, short text, and a button, for closing out a page.', 'headlessnext' ),
+			'categories'  => array( 'call-to-action' ),
+			'content'     => '<!-- wp:group {"align":"wide","style":{"spacing":{"padding":{"top":"4rem","bottom":"4rem"}},"color":{"background":"#f7f7f8"}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignwide has-background" style="background-color:#f7f7f8;padding-top:4rem;padding-bottom:4rem">
+<!-- wp:heading {"textAlign":"center"} -->
+<h2 class="wp-block-heading has-text-align-center">' . esc_html__( 'Ready to get started?', 'headlessnext' ) . '</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"align":"center"} -->
+<p class="has-text-align-center">' . esc_html__( 'Add a short line here about what happens next.', 'headlessnext' ) . '</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons {"layout":{"type":"flex","justifyContent":"center"}} -->
+<div class="wp-block-buttons">
+<!-- wp:button -->
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button">' . esc_html__( 'Get Started', 'headlessnext' ) . '</a></div>
+<!-- /wp:button -->
+</div>
+<!-- /wp:buttons -->
+</div>
+<!-- /wp:group -->',
+		)
+	);
+}
+add_action( 'init', 'headlessnext_register_blocks' );
