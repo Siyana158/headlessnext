@@ -3,7 +3,7 @@ Contributors: aarudhnextgen
 Requires at least: 6.4
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Tags: blog, one-column, two-columns, right-sidebar, custom-menu, featured-images, threaded-comments, translation-ready, block-patterns, wide-blocks
@@ -55,6 +55,10 @@ Please use the theme's support forum on WordPress.org, or the project's
 public issue tracker if one is linked from the theme page.
 
 == Changelog ==
+
+= 1.0.3 =
+* Add an explicit copyright notice to the functions.php file header, in
+  addition to style.css and license.txt.
 
 = 1.0.2 =
 * Add license.txt with an explicit copyright notice.

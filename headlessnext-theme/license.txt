@@ -1,5 +1,5 @@
-HeadlessNext WordPress Theme, Copyright (C) 2026 HeadlessNext
-HeadlessNext is distributed under the terms of the GNU GPL.
+HeadlessNext WordPress Theme
+Copyright (C) 2026 HeadlessNext
 
 This program is free software; you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by

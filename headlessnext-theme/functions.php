@@ -7,6 +7,11 @@
  * enqueueing, and template support, per WordPress.org Theme Directory
  * guidelines.
  *
+ * Copyright (C) 2026 HeadlessNext
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License, version 2, as
+ * published by the Free Software Foundation.
+ *
  * @package HeadlessNext
  */
 
@@ -14,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
 }
 
-define( 'HEADLESSNEXT_VERSION', '1.0.2' );
+define( 'HEADLESSNEXT_VERSION', '1.0.3' );
 
 /**
  * Theme setup: register support for core WordPress and block-editor features.
