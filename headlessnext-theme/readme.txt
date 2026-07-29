@@ -1,7 +1,7 @@
 === HeadlessNext ===
 Contributors: headlessnext
 Requires at least: 6.4
-Tested up to: 6.6
+Tested up to: 7.0
 Requires PHP: 7.4
 Stable tag: 1.0.0
 License: GPLv2 or later
@@ -65,9 +65,3 @@ HeadlessNext is licensed under GPLv2 or later.
 
 - Based on standard WordPress core template tags and APIs, with no
   third-party code bundled.
-
-== Screenshot Note (for maintainers, remove before submission) ==
-
-A 1200x900 screenshot.png depicting the default front-page appearance
-must be added to this directory before submitting to the WordPress.org
-Theme Directory. This pass does not include a generated image.
