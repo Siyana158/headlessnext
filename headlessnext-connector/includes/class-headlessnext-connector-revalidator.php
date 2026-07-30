@@ -108,20 +108,32 @@ class HeadlessNext_Connector_Revalidator {
 			'Content-Type' => 'application/json',
 		);
 
+		$body_payload = array(
+			'post_id'   => $post->ID,
+			'post_type' => $post->post_type,
+			'slug'      => $post->post_name,
+			'permalink' => get_permalink( $post ),
+			'action'    => 'save_post',
+			'site'      => home_url(),
+			'tag'       => $post->post_type,
+		);
+
+		if ( 'page' === $post->post_type ) {
+			$body_payload['path'] = '/' . $post->post_name;
+		} elseif ( 'post' === $post->post_type ) {
+			$body_payload['path'] = '/blog/' . $post->post_name;
+		}
+
+		/**
+		 * Next.js HeadlessCore expects `secret` in the JSON body (not only a header).
+		 * Pro plugin may add HMAC signing via the filter below.
+		 */
 		if ( ! empty( $settings['revalidate_secret'] ) ) {
+			$body_payload['secret'] = $settings['revalidate_secret'];
 			$headers['X-HeadlessNext-Secret'] = $settings['revalidate_secret'];
 		}
 
-		$body = wp_json_encode(
-			array(
-				'post_id'   => $post->ID,
-				'post_type' => $post->post_type,
-				'slug'      => $post->post_name,
-				'permalink' => get_permalink( $post ),
-				'action'    => 'save_post',
-				'site'      => home_url(),
-			)
-		);
+		$body = wp_json_encode( $body_payload );
 
 		/**
 		 * Filters the arguments passed to wp_remote_post() for the

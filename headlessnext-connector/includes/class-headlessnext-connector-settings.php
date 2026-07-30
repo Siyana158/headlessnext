@@ -229,7 +229,7 @@ class HeadlessNext_Connector_Settings {
 			autocomplete="off"
 		/>
 		<p class="description">
-			<?php esc_html_e( 'Optional shared secret. Sent as an X-HeadlessNext-Secret header so your frontend can verify the request came from this site.', 'headlessnext-connector' ); ?>
+			<?php esc_html_e( 'Required for Next.js /api/revalidate. Sent in the JSON body as `secret` (and as X-HeadlessNext-Secret for compatibility). Must match REVALIDATION_SECRET in your frontend .env.', 'headlessnext-connector' ); ?>
 		</p>
 		<?php
 	}
