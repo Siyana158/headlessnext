@@ -1,7 +1,6 @@
 <?php
 /**
  * Plugin Name:       HeadlessNext Connector
- * Plugin URI:        https://aarudhnextgen.com/
  * Description:       Adds headless/API-friendly capabilities to any WordPress theme: point WordPress at a decoupled front end and automatically ping it to revalidate content when posts are saved.
  * Version:           1.0.0
  * Requires at least: 6.4
