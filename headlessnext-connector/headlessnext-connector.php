@@ -1,13 +1,13 @@
 <?php
 /**
  * Plugin Name:       HeadlessNext Connector
- * Plugin URI:        https://headlessnext.dev/connector
+ * Plugin URI:        https://aarudhnextgen.com/
  * Description:       Adds headless/API-friendly capabilities to any WordPress theme: point WordPress at a decoupled front end and automatically ping it to revalidate content when posts are saved.
  * Version:           1.0.0
  * Requires at least: 6.4
  * Requires PHP:      7.4
- * Author:            HeadlessNext
- * Author URI:        https://headlessnext.dev/
+ * Author:            Aarudh NextGen AI
+ * Author URI:        https://aarudhnextgen.com/
  * License:           GPL v2 or later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       headlessnext-connector
@@ -28,16 +28,6 @@ define( 'HEADLESSNEXT_CONNECTOR_OPTION', 'headlessnext_connector_settings' );
 
 require_once HEADLESSNEXT_CONNECTOR_PATH . 'includes/class-headlessnext-connector-settings.php';
 require_once HEADLESSNEXT_CONNECTOR_PATH . 'includes/class-headlessnext-connector-revalidator.php';
-
-/**
- * Load the plugin's translated strings.
- *
- * @return void
- */
-function headlessnext_connector_load_textdomain() {
-	load_plugin_textdomain( 'headlessnext-connector', false, dirname( plugin_basename( HEADLESSNEXT_CONNECTOR_FILE ) ) . '/languages' );
-}
-add_action( 'init', 'headlessnext_connector_load_textdomain' );
 
 /**
  * Bootstrap the plugin: wire up the settings page and the revalidation hook.
