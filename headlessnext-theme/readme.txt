@@ -3,7 +3,7 @@ Contributors: aarudhnextgen
 Requires at least: 6.4
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Tags: blog, one-column, two-columns, right-sidebar, custom-menu, featured-images, threaded-comments, translation-ready, block-patterns, wide-blocks
@@ -56,6 +56,12 @@ public issue tracker if one is linked from the theme page.
 
 == Changelog ==
 
+= 1.0.4 =
+* Add an explicit == Copyright == section to this readme.txt — the
+  copyright notice already present in style.css, license.txt, and
+  functions.php was not being detected by the automated Theme Check,
+  which appears to specifically look for it here.
+
 = 1.0.3 =
 * Add an explicit copyright notice to the functions.php file header, in
   addition to style.css and license.txt.
@@ -70,6 +76,12 @@ public issue tracker if one is linked from the theme page.
 
 = 1.0.0 =
 * Initial public release.
+
+== Copyright ==
+
+HeadlessNext WordPress Theme, Copyright (C) 2026 Aarudh NextGen AI.
+HeadlessNext is distributed under the terms of the GNU General Public
+License, version 2 or later. See license.txt for the full license text.
 
 == Credits ==
 
