@@ -3,7 +3,7 @@ Contributors: aarudhnextgen
 Requires at least: 6.4
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.0.4
+Stable tag: 1.0.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Tags: blog, one-column, two-columns, right-sidebar, custom-menu, featured-images, threaded-comments, translation-ready, block-patterns, wide-blocks
@@ -55,6 +55,13 @@ Please use the theme's support forum on WordPress.org, or the project's
 public issue tracker if one is linked from the theme page.
 
 == Changelog ==
+
+= 1.0.5 =
+* Fix the submission ZIP's internal folder name to match the theme slug
+  (`headlessnext`, not `headlessnext-theme`) - Theme Check's copyright
+  notice check matches file paths by slug, so the wrong folder name
+  silently made it skip readme.txt/style.css/license.txt entirely on
+  every prior version.
 
 = 1.0.4 =
 * Add an explicit == Copyright == section to this readme.txt — the
