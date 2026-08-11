@@ -3,7 +3,7 @@ Contributors: aarudhnextgen
 Requires at least: 6.4
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.0.5
+Stable tag: 1.0.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Tags: blog, one-column, two-columns, right-sidebar, custom-menu, featured-images, threaded-comments, translation-ready, block-patterns, wide-blocks
@@ -54,7 +54,18 @@ integration but is not required and works with any theme.
 Please use the theme's support forum on WordPress.org, or the project's
 public issue tracker if one is linked from the theme page.
 
+== Upgrade Notice ==
+
+= 1.0.6 =
+Fixes keyboard access to submenu items and long title overflow on small screens.
+
 == Changelog ==
+
+= 1.0.6 =
+* Keyboard navigation: show submenus with CSS :focus-within so child menu
+  items stay focusable when tabbing from the parent link (remove JS blur
+  handler that collapsed submenus before child links could receive focus).
+* Prevent long post/page titles from overflowing the viewport width.
 
 = 1.0.5 =
 * Fix the submission ZIP's internal folder name to match the theme slug

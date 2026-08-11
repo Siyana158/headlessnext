@@ -4,7 +4,7 @@ Theme URI: https://github.com/Siyana158/headlessnext
 Author: Aarudh NextGen AI
 Author URI: https://aarudhnextgen.com/
 Description: A clean, modern, general-purpose block-ready theme with minimal typography and generous whitespace. Works great as a standalone blog or business site, and pairs with the free HeadlessNext Connector plugin if you ever want to point a decoupled front end at this same WordPress install.
-Version: 1.0.5
+Version: 1.0.6
 Requires at least: 6.4
 Tested up to: 7.0
 Requires PHP: 7.4
@@ -225,6 +225,9 @@ hr {
 .site-branding .site-title {
 	margin: 0;
 	font-size: 1.5rem;
+	overflow-wrap: anywhere;
+	word-break: break-word;
+	max-width: 100%;
 }
 
 .site-branding .site-title a {
@@ -253,6 +256,10 @@ hr {
 	padding: 0;
 }
 
+.main-navigation li {
+	position: relative;
+}
+
 .main-navigation a {
 	color: var(--hn-color-text);
 	text-decoration: none;
@@ -266,6 +273,30 @@ hr {
 
 .main-navigation .sub-menu {
 	display: none;
+	position: absolute;
+	top: 100%;
+	left: 0;
+	z-index: 100;
+	min-width: 12rem;
+	margin: 0;
+	padding: var(--hn-space-1) 0;
+	background: var(--hn-color-bg);
+	border: 1px solid var(--hn-color-border);
+	border-radius: var(--hn-radius);
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+	flex-direction: column;
+	gap: 0;
+}
+
+.main-navigation .sub-menu a {
+	display: block;
+	padding: var(--hn-space-1) var(--hn-space-2);
+}
+
+/* Keyboard + hover: keep submenu open while any item inside the parent li has focus. */
+.main-navigation li:hover > .sub-menu,
+.main-navigation li:focus-within > .sub-menu {
+	display: flex;
 }
 
 /* -----------------------------------------------------------------------
@@ -281,6 +312,9 @@ hr {
 
 .hn-entry-title {
 	font-size: 1.75rem;
+	overflow-wrap: anywhere;
+	word-break: break-word;
+	max-width: 100%;
 }
 
 .hn-entry-title a {
@@ -325,6 +359,15 @@ hr {
 .hn-archive-title {
 	font-size: 2rem;
 	margin-bottom: var(--hn-space-1);
+	overflow-wrap: anywhere;
+	word-break: break-word;
+	max-width: 100%;
+}
+
+.hn-post-navigation .nav-title {
+	overflow-wrap: anywhere;
+	word-break: break-word;
+	max-width: 100%;
 }
 
 .hn-archive-description {
@@ -567,5 +610,13 @@ hr {
 	.site-header-inner {
 		flex-direction: column;
 		align-items: flex-start;
+	}
+
+	.main-navigation .sub-menu {
+		position: static;
+		border: none;
+		box-shadow: none;
+		padding-left: var(--hn-space-2);
+		min-width: 0;
 	}
 }

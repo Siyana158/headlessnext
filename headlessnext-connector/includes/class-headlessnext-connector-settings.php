@@ -1,6 +1,6 @@
 <?php
 /**
- * Settings > HeadlessNext Connector admin page.
+ * Settings > HeadlessNext Connector admin page & Admin Bar features.
  *
  * @package HeadlessNext_Connector
  */
@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Registers and renders the plugin's settings page using the Settings API.
+ * Registers and renders the plugin's settings page, AJAX connection test, and Admin Bar node.
  */
 class HeadlessNext_Connector_Settings {
 
@@ -29,13 +29,16 @@ class HeadlessNext_Connector_Settings {
 	const OPTION_GROUP = 'headlessnext_connector_group';
 
 	/**
-	 * Wire up admin_menu and admin_init hooks.
+	 * Wire up admin_menu, admin_init, ajax, and admin_bar hooks.
 	 *
 	 * @return void
 	 */
 	public function register_hooks() {
 		add_action( 'admin_menu', array( $this, 'add_settings_page' ) );
 		add_action( 'admin_init', array( $this, 'register_settings' ) );
+		add_action( 'wp_ajax_headlessnext_connector_test_ping', array( $this, 'ajax_test_connection' ) );
+		add_action( 'admin_bar_menu', array( $this, 'add_admin_bar_node' ), 90 );
+		add_action( 'admin_init', array( $this, 'handle_manual_admin_revalidate' ) );
 	}
 
 	/**
@@ -256,7 +259,128 @@ class HeadlessNext_Connector_Settings {
 	}
 
 	/**
-	 * Render the full settings page, including the form.
+	 * AJAX Handler to test connection to the configured Frontend URL.
+	 *
+	 * @return void
+	 */
+	public function ajax_test_connection() {
+		check_ajax_referer( 'headlessnext_connector_test_nonce', 'nonce' );
+
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error( array( 'message' => __( 'Permission denied.', 'headlessnext-connector' ) ) );
+		}
+
+		$settings = headlessnext_connector_get_settings();
+
+		if ( empty( $settings['frontend_url'] ) ) {
+			wp_send_json_error( array( 'message' => __( 'Please enter and save a Frontend URL first.', 'headlessnext-connector' ) ) );
+		}
+
+		$path     = ! empty( $settings['revalidate_path'] ) ? $settings['revalidate_path'] : '/api/revalidate';
+		$path     = '/' . ltrim( (string) $path, '/' );
+		$endpoint = esc_url_raw( untrailingslashit( $settings['frontend_url'] ) . $path );
+
+		$headers = array( 'Content-Type' => 'application/json' );
+		$body    = array(
+			'action' => 'test_connection',
+			'site'   => home_url(),
+		);
+
+		if ( ! empty( $settings['revalidate_secret'] ) ) {
+			$body['secret']                   = $settings['revalidate_secret'];
+			$headers['X-HeadlessNext-Secret'] = $settings['revalidate_secret'];
+		}
+
+		$response = wp_remote_post(
+			$endpoint,
+			array(
+				'method'    => 'POST',
+				'timeout'   => 8,
+				'blocking'  => true,
+				'headers'   => $headers,
+				'body'      => wp_json_encode( $body ),
+				'sslverify' => apply_filters( 'https_local_ssl_verify', true ),
+			)
+		);
+
+		if ( is_wp_error( $response ) ) {
+			wp_send_json_error( array( 'message' => sprintf( __( 'Connection failed: %s', 'headlessnext-connector' ), $response->get_error_message() ) ) );
+		}
+
+		$code = wp_remote_retrieve_response_code( $response );
+		if ( $code >= 200 && $code < 300 ) {
+			wp_send_json_success( array( 'message' => sprintf( __( 'Success! Next.js endpoint responded with HTTP %d OK.', 'headlessnext-connector' ), $code ) ) );
+		} else {
+			wp_send_json_error( array( 'message' => sprintf( __( 'Endpoint responded with HTTP status code %d.', 'headlessnext-connector' ), $code ) ) );
+		}
+	}
+
+	/**
+	 * Add a shortcut to the Top Admin Bar.
+	 *
+	 * @param WP_Admin_Bar $wp_admin_bar Admin bar object.
+	 * @return void
+	 */
+	public function add_admin_bar_node( $wp_admin_bar ) {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+
+		$settings = headlessnext_connector_get_settings();
+		if ( empty( $settings['frontend_url'] ) ) {
+			return;
+		}
+
+		$revalidate_url = wp_nonce_url(
+			add_query_arg( 'headlessnext_action', 'manual_revalidate', admin_url() ),
+			'headlessnext_manual_revalidate'
+		);
+
+		$wp_admin_bar->add_node(
+			array(
+				'id'    => 'headlessnext-revalidate',
+				'title' => '<span class="ab-icon dashicons dashicons-update"></span> ' . esc_html__( 'Revalidate Frontend', 'headlessnext-connector' ),
+				'href'  => $revalidate_url,
+				'meta'  => array(
+					'title' => __( 'Trigger On-Demand ISR Revalidation on your decoupled frontend', 'headlessnext-connector' ),
+				),
+			)
+		);
+	}
+
+	/**
+	 * Handle manual revalidate action from the Admin Bar node.
+	 *
+	 * @return void
+	 */
+	public function handle_manual_admin_revalidate() {
+		if ( ! isset( $_GET['headlessnext_action'] ) || 'manual_revalidate' !== $_GET['headlessnext_action'] ) {
+			return;
+		}
+
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+
+		check_admin_referer( 'headlessnext_manual_revalidate' );
+
+		$settings   = headlessnext_connector_get_settings();
+		$revalidator = new HeadlessNext_Connector_Revalidator();
+
+		// Trigger home page revalidation
+		$dummy_post = new WP_Post( (object) array( 'ID' => 0, 'post_type' => 'page', 'post_name' => 'home', 'post_status' => 'publish' ) );
+		$revalidator->maybe_revalidate( 0, $dummy_post, true );
+
+		add_action(
+			'admin_notices',
+			function () {
+				echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( '⚡ Frontend revalidation request dispatched successfully!', 'headlessnext-connector' ) . '</p></div>';
+			}
+		);
+	}
+
+	/**
+	 * Render the full settings page, including the form and Test Connection JS.
 	 *
 	 * @return void
 	 */
@@ -272,10 +396,50 @@ class HeadlessNext_Connector_Settings {
 				<?php
 				settings_fields( self::OPTION_GROUP );
 				do_settings_sections( self::PAGE_SLUG );
-				submit_button( __( 'Save Settings', 'headlessnext-connector' ) );
 				?>
+				<div style="margin-top: 20px; display: flex; align-items: center; gap: 12px;">
+					<?php submit_button( __( 'Save Settings', 'headlessnext-connector' ), 'primary', 'submit', false ); ?>
+					<button type="button" id="headlessnext-test-btn" class="button button-secondary">
+						<?php esc_html_e( '⚡ Test Connection', 'headlessnext-connector' ); ?>
+					</button>
+					<span id="headlessnext-test-spinner" class="spinner" style="float: none;"></span>
+				</div>
 			</form>
+
+			<div id="headlessnext-test-result" style="margin-top: 15px; display: none;"></div>
 		</div>
+
+		<script>
+		jQuery(document).ready(function($) {
+			$('#headlessnext-test-btn').on('click', function(e) {
+				e.preventDefault();
+				var $btn = $(this);
+				var $spinner = $('#headlessnext-test-spinner');
+				var $result = $('#headlessnext-test-result');
+
+				$btn.prop('disabled', true);
+				$spinner.addClass('is-active');
+				$result.hide().removeClass('notice-success notice-error notice').text('');
+
+				$.post(ajaxurl, {
+					action: 'headlessnext_connector_test_ping',
+					nonce: '<?php echo esc_js( wp_create_nonce( 'headlessnext_connector_test_nonce' ) ); ?>'
+				}, function(response) {
+					$btn.prop('disabled', false);
+					$spinner.removeClass('is-active');
+					$result.addClass('notice ' + (response.success ? 'notice-success' : 'notice-error'))
+						   .html('<p>' + response.data.message + '</p>')
+						   .slideDown();
+				}).fail(function() {
+					$btn.prop('disabled', false);
+					$spinner.removeClass('is-active');
+					$result.addClass('notice notice-error')
+						   .html('<p><?php echo esc_js( __( 'Server error occurred while testing connection.', 'headlessnext-connector' ) ); ?></p>')
+						   .slideDown();
+				});
+			});
+		});
+		</script>
 		<?php
 	}
 }

@@ -7,6 +7,9 @@
 keys/*-private.pem
 keys/*.key
 
+# Private Pro plugin repo clone
+headlessnext-connector-pro/
+
 # OS / editor cruft.
 .DS_Store
 Thumbs.db
