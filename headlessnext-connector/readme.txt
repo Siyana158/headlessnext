@@ -24,6 +24,12 @@ When editors publish, update, or delete posts and pages in WordPress, HeadlessNe
 * **Universal Compatibility:** Works with **any** active WordPress theme, Gutenberg block editor, Classic Editor, and custom REST API / GraphQL setups.
 * **Zero Overhead:** Completely inert when no Frontend URL is configured. Zero external tracking or phone-home requests.
 
+### Upgrade & docs
+
+* **Buy Connector Pro:** https://aaru.live/connector-pro
+* **Free products:** https://aaru.live/free
+* **Documentation:** https://aaru.live/documentation/headlessnext-connector-pro
+
 == Installation ==
 
 1. Upload the `headlessnext-connector` directory to `/wp-content/plugins/` or install directly via **Plugins → Add New** in your WordPress dashboard.

@@ -392,6 +392,14 @@ class HeadlessNext_Connector_Settings {
 		<div class="wrap">
 			<h1><?php esc_html_e( 'HeadlessNext Connector', 'headlessnext-connector' ); ?></h1>
 
+			<p>
+				<a href="https://aaru.live/connector-pro" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Buy Pro', 'headlessnext-connector' ); ?></a>
+				&nbsp;|&nbsp;
+				<a href="https://aaru.live/free" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Free products', 'headlessnext-connector' ); ?></a>
+				&nbsp;|&nbsp;
+				<a href="https://aaru.live/documentation/headlessnext-connector-pro" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Docs', 'headlessnext-connector' ); ?></a>
+			</p>
+
 			<form action="options.php" method="post">
 				<?php
 				settings_fields( self::OPTION_GROUP );

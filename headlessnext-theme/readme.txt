@@ -29,6 +29,8 @@ revalidation webhooks), install the free, independent "HeadlessNext
 Connector" plugin alongside any theme — it does not require this theme, and
 this theme does not require it.
 
+Pairs with Connector Pro: https://aaru.live/connector-pro
+
 == Installation ==
 
 1. In your admin panel, go to Appearance > Themes and click the Add New button.

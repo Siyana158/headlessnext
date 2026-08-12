@@ -12,10 +12,15 @@ The **HeadlessNext** family consists of three distinct WordPress software produc
 | **HeadlessNext Connector** | Free (GPL v2+) | 🌐 **Public** | `headlessnext-connector/` | Free plugin handling Next.js connection & revalidation |
 | **HeadlessNext Connector Pro** | Paid (Commercial) | 🔒 **Private Git** | `headlessnext-connector-pro/` | Premium plugin for HMAC webhooks, logs & multi-site |
 
+**Pro download / purchase:** https://aaru.live/connector-pro  
+**Free products:** https://aaru.live/free  
+**Docs:** https://aaru.live/documentation/headlessnext-connector-pro
+
 > [!NOTE]
 > **Why Public vs. Private?**
 > - **Public (Free)** products are published on GitHub & WordPress.org for community open-source use.
 > - **Private (Paid)** products contain proprietary commercial licensing logic (`hnp1.`) and must remain in private repositories to prevent unauthorized distribution.
+> - Obtain Connector Pro via https://aaru.live/connector-pro, then clone the private repo into `headlessnext-connector-pro/` (or set `HEADLESSNEXT_PRO_PLUGIN_PATH`).
 
 ---
 

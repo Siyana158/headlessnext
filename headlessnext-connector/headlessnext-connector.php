@@ -84,8 +84,18 @@ function headlessnext_connector_action_links( $links ) {
 		esc_url( admin_url( 'options-general.php?page=headlessnext-connector' ) ),
 		esc_html__( 'Settings', 'headlessnext-connector' )
 	);
+	$buy_pro = sprintf(
+		'<a href="%s" target="_blank" rel="noopener noreferrer">%s</a>',
+		esc_url( 'https://aaru.live/connector-pro' ),
+		esc_html__( 'Buy Pro', 'headlessnext-connector' )
+	);
+	$docs = sprintf(
+		'<a href="%s" target="_blank" rel="noopener noreferrer">%s</a>',
+		esc_url( 'https://aaru.live/documentation/headlessnext-connector-pro' ),
+		esc_html__( 'Docs', 'headlessnext-connector' )
+	);
 
-	array_unshift( $links, $settings_link );
+	array_unshift( $links, $settings_link, $buy_pro, $docs );
 
 	return $links;
 }
