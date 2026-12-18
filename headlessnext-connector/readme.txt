@@ -26,7 +26,7 @@ When editors publish, update, or delete posts and pages in WordPress, HeadlessNe
 
 ### Upgrade & docs
 
-* **Buy Connector Pro:** https://aaru.live/connector-pro
+* **Buy Connector Pro:** https://aarudhra.online/headlessnext-connector-pro/
 * **Free products:** https://aaru.live/free
 * **Documentation:** https://aaru.live/documentation/headlessnext-connector-pro
 

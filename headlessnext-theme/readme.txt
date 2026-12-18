@@ -29,7 +29,7 @@ revalidation webhooks), install the free, independent "HeadlessNext
 Connector" plugin alongside any theme — it does not require this theme, and
 this theme does not require it.
 
-Pairs with Connector Pro: https://aaru.live/connector-pro
+Pairs with Connector Pro: https://aarudhra.online/headlessnext-connector-pro/
 
 == Installation ==
 

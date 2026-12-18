@@ -393,7 +393,7 @@ class HeadlessNext_Connector_Settings {
 			<h1><?php esc_html_e( 'HeadlessNext Connector', 'headlessnext-connector' ); ?></h1>
 
 			<p>
-				<a href="https://aaru.live/connector-pro" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Buy Pro', 'headlessnext-connector' ); ?></a>
+				<a href="https://aarudhra.online/headlessnext-connector-pro/" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Buy Pro', 'headlessnext-connector' ); ?></a>
 				&nbsp;|&nbsp;
 				<a href="https://aaru.live/free" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Free products', 'headlessnext-connector' ); ?></a>
 				&nbsp;|&nbsp;

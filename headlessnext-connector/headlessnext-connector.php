@@ -86,7 +86,7 @@ function headlessnext_connector_action_links( $links ) {
 	);
 	$buy_pro = sprintf(
 		'<a href="%s" target="_blank" rel="noopener noreferrer">%s</a>',
-		esc_url( 'https://aaru.live/connector-pro' ),
+		esc_url( 'https://aarudhra.online/headlessnext-connector-pro/' ),
 		esc_html__( 'Buy Pro', 'headlessnext-connector' )
 	);
 	$docs = sprintf(
